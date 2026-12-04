@@ -17,57 +17,57 @@ window.BODA = {
   frase: "Y en medio de todo, nos encontramos.",
 
   // Foto principal (portada y pantalla de entrada)
-  portada: "assets/img/portada.svg",
+  portada: "assets/img/fotos/portada.jpg",
 
   /* ---------------- Los novios ----------------
      Un par de fotos de cada quien (puedes poner más de 2).
-     Reemplaza los .svg por tus fotos .jpg en assets/img/ */
+     Las fotos están en assets/img/fotos/ */
   perfiles: [
     {
       nombre: "Héctor",
       rol: "El novio",
       texto: "Unas líneas sobre él: lo que le apasiona, cómo es y qué lo hace sonreír. Texto de ejemplo.",
-      fotos: ["assets/img/novio-1.svg", "assets/img/novio-2.svg"],
+      fotos: ["assets/img/fotos/novio-1.jpg", "assets/img/fotos/novio-2.jpg"],
     },
     {
       nombre: "Xoch",
       rol: "La novia",
       texto: "Unas líneas sobre ella: lo que le apasiona, cómo es y qué la hace sonreír. Texto de ejemplo.",
-      fotos: ["assets/img/novia-1.svg", "assets/img/novia-2.svg"],
+      fotos: ["assets/img/fotos/novia-1.jpg", "assets/img/fotos/novia-2.jpg"],
     },
   ],
 
   /* ---------------- Historia (capítulos) ----------------
      Cada capítulo aparece en la sección "Nuestra historia".
-     foto: ruta a la imagen (reemplaza ejemplo-N.svg por tus fotos .jpg) */
+     foto: ruta a la imagen (fotos en assets/img/fotos/) */
   historia: [
     {
       fecha: "2019",
       titulo: "Cómo nos conocimos",
       texto:
         "Aquí va el inicio de nuestra historia: el lugar, el momento y esa primera impresión que ninguno de los dos olvida. Este texto es de ejemplo y lo cambiaremos después.",
-      foto: "assets/img/ejemplo-1.svg",
+      foto: "assets/img/fotos/historia-1.jpg",
     },
     {
       fecha: "2020",
       titulo: "Nuestra primera cita",
       texto:
         "La primera cita, los nervios, la plática que se alargó hasta tarde y la certeza de que habría una segunda.",
-      foto: "assets/img/ejemplo-2.svg",
+      foto: "assets/img/fotos/historia-2.jpg",
     },
     {
       fecha: "2022",
       titulo: "Aventuras juntos",
       texto:
         "Viajes, mudanzas, risas y días difíciles que nos hicieron más fuertes. Cada paso, de la mano.",
-      foto: "assets/img/ejemplo-3.svg",
+      foto: "assets/img/fotos/historia-3.jpg",
     },
     {
       fecha: "2026",
       titulo: "La propuesta",
       texto:
         "Y un día, con el corazón acelerado, llegó la pregunta. La respuesta ya la saben.",
-      foto: "assets/img/ejemplo-4.svg",
+      foto: "assets/img/fotos/historia-4.jpg",
     },
   ],
 
@@ -109,9 +109,15 @@ window.BODA = {
   },
 
   galeria: [
-    "assets/img/ejemplo-5.svg",
-    "assets/img/ejemplo-6.svg",
-    "assets/img/ejemplo-7.svg",
+    "assets/img/fotos/galeria-1.jpg",
+    "assets/img/fotos/galeria-2.jpg",
+    "assets/img/fotos/galeria-3.jpg",
+    "assets/img/fotos/galeria-4.jpg",
+    "assets/img/fotos/galeria-5.jpg",
+    "assets/img/fotos/galeria-6.jpg",
+    "assets/img/fotos/galeria-7.jpg",
+    "assets/img/fotos/galeria-8.jpg",
+    "assets/img/fotos/galeria-9.jpg",
   ],
 
   /* ---------------- Música ----------------

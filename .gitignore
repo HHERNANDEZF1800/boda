@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Notas locales de Claude Code (no se suben)
 CLAUDE.md
+
+# Fotos originales (solo local; la web usa las copias en assets/img/fotos)
+fotos/

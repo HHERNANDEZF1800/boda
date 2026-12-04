@@ -433,6 +433,7 @@ body.menu-open #rsvpFab { visibility: hidden; }
 
 /* Galería */
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.gallery .photo { margin: 0; } /* quita el margen por defecto de <figure> */
 .gallery .photo:nth-child(1) { --tilt: -3deg; }
 .gallery .photo:nth-child(2) { --tilt: 2deg; margin-top: 40px; }
 .gallery .photo:nth-child(3) { --tilt: -1deg; }
