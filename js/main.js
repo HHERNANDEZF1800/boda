@@ -98,6 +98,10 @@
       <div class="time">${esc(ev.hora)}</div>
       <h3>${esc(ev.lugar)}</h3>
       <address>${esc(ev.direccion)}</address>
+      ${ev.foto ? `<figure class="event-foto"><img src="${esc(ev.foto)}" alt="${esc(ev.lugar)}" loading="lazy">${ev.credito ? `<figcaption>${esc(ev.credito)}</figcaption>` : ""}</figure>` : ""}
+      ${ev.coords ? `<a class="event-map" href="${esc(ev.mapa)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(ev.lugar)} en Google Maps">
+        <iframe src="https://maps.google.com/maps?q=${ev.coords.join(",")}&z=16&hl=es&output=embed" loading="lazy" tabindex="-1" title="Mapa: ${esc(ev.lugar)}"></iframe>
+      </a>` : ""}
       <a class="btn btn-ghost btn-sm" href="${esc(ev.mapa)}" target="_blank" rel="noopener">Cómo llegar</a>
     </div>`
     )

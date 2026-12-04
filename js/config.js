@@ -84,17 +84,22 @@ window.BODA = {
   eventos: [
     {
       tipo: "Ceremonia religiosa",
-      hora: "17:00 h",
-      lugar: "Parroquia de Ejemplo",          // TODO
-      direccion: "Calle, número, colonia, ciudad",
-      mapa: "https://maps.google.com/?q=Parroquia",
+      hora: "Horario por confirmar",           // TODO: hora de la misa
+      lugar: "Parroquia y Exconvento San Agustín de Hipona",
+      direccion: "Calz. de los Agustinos s/n, Centro, 55870 Acolman de Nezahualcóyotl, Méx.",
+      coords: [19.6323706, -98.9128511],       // para el mapa embebido
+      mapa: "https://maps.app.goo.gl/w1bqaFayqfpEskus7",
+      foto: "assets/img/iglesia-acolman.jpg",
+      credito: "Foto: Wonkadav · CC BY-SA 4.0 · Wikimedia Commons",
     },
     {
-      tipo: "Recepción",
-      hora: "19:30 h",
-      lugar: "Jardín de Ejemplo",             // TODO
-      direccion: "Calle, número, colonia, ciudad",
-      mapa: "https://maps.google.com/?q=Jardin",
+      tipo: "Comida y fiesta",
+      hora: "Horario por confirmar",           // TODO: hora de la recepción
+      lugar: "Ex Hacienda San Pedro",
+      direccion: "Manzana 041, 55894 Acolman de Nezahualcóyotl, Méx.",
+      coords: [19.6234492, -98.8911685],
+      mapa: "https://maps.app.goo.gl/k78rkhhEX2Z8VBJH8",
+      foto: "assets/img/hacienda-san-pedro.svg", // TODO: reemplazar por foto real (.jpg)
     },
   ],
 

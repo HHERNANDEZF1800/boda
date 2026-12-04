@@ -411,6 +411,12 @@ body.menu-open #rsvpFab { visibility: hidden; }
 .event h3 { font-weight: 500; font-size: 1.7rem; color: var(--moss); margin: 0; }
 .event .time { font-family: var(--f-script); font-size: 2.2rem; color: var(--wine); line-height: 1.2; }
 .event address { font-style: normal; color: var(--ink-soft); margin: .5rem 0 1.4rem; }
+.event-foto { margin: 0 0 14px; }
+.event-foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 1px solid var(--line); }
+.event-foto figcaption { font-size: .62rem; letter-spacing: .04em; color: var(--ink-soft); margin-top: 4px; text-align: right; }
+/* el iframe no recibe eventos: así no roba el scroll; el clic abre Google Maps */
+.event-map { display: block; position: relative; margin: 0 0 1.4rem; border: 1px solid var(--line); background: var(--ivory, #F7F0E6); }
+.event-map iframe { display: block; width: 100%; height: 200px; border: 0; pointer-events: none; }
 
 /* Vestimenta */
 .dress-code { font-family: var(--f-script); font-size: 3.6rem; color: var(--wine); margin: 0 0 1.5rem; line-height: 1; }

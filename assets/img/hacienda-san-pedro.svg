@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs><filter id="w"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="g"><feTurbulence baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0"/></filter></defs>
+<rect width="1200" height="800" fill="#8FA58A"/><g filter="url(#w)"><circle cx="200" cy="150" r="380" fill="#F7F0E6" opacity="0.45"/><circle cx="980" cy="180" r="340" fill="#F2C4C0" opacity="0.45"/><circle cx="600" cy="760" r="420" fill="#2F3E2C" opacity="0.35"/><circle cx="1100" cy="700" r="300" fill="#C8892A" opacity="0.25"/><circle cx="120" cy="720" r="280" fill="#A89A8E" opacity="0.4"/></g><rect width="1200" height="800" filter="url(#g)"/>
+<g fill="none" stroke="#F7F0E6" stroke-width="3" opacity=".9" transform="translate(600 360)">
+<path d="M-150 70v-90h300v90"/><path d="M-170-20l170-70 170 70"/><path d="M-30 70v-55a30 30 0 0 1 60 0v55"/><path d="M-110 10h40v30h-40zM70 10h40v30h-40z"/><path d="M-200 70h400"/></g>
+<text x="600" y="510" text-anchor="middle" font-family="Georgia,serif" font-size="46" fill="#F7F0E6" font-style="italic">Ex Hacienda San Pedro</text>
+<text x="600" y="555" text-anchor="middle" font-family="Helvetica,Arial" font-size="20" letter-spacing="6" fill="#F7F0E6">FOTO PRÓXIMAMENTE</text>
+</svg>
