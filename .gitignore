@@ -160,4 +160,4 @@ vite.config.ts.timestamp-*
 CLAUDE.md
 
 # Fotos originales (solo local; la web usa las copias en assets/img/fotos)
-fotos/
+/fotos/
