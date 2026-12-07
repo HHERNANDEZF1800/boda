@@ -13,7 +13,7 @@
 const MAX_ACOMP = 3;  // tope por invitación: el invitado + 3 (incluye adicionales solicitados)
 const MAX_EXTRAS = 3;
 // Carpeta de Drive donde se guardan las fotos de los invitados (el ID va en la URL de la carpeta)
-const FOTOS_FOLDER_ID = "1_XEfam8uadVGT-XDEF4PFUVGh4_QTjQy";
+const FOTOS_FOLDER_ID = "1IDNcdKZHJi1BCYGDjLpiKD6BsasgMlG6";
 const MAX_FOTO_BYTES = 15 * 1024 * 1024;
 const SH = { inv: "Invitados", resp: "Respuestas", ext: "Extras" };
 

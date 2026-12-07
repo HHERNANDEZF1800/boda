@@ -134,8 +134,11 @@
       el.loop = true;
       el.crossOrigin = "anonymous";
       try {
+        // Grabación real: directo al master (sin la reverb pensada para la melodía sintetizada)
         const node = Audio.ctx.createMediaElementSource(el);
-        node.connect(Audio.musicGain);
+        const g = Audio.ctx.createGain();
+        g.gain.value = 0.8;
+        node.connect(g).connect(Audio.master);
       } catch (e) { /* si falla, suena directo */ }
       el.play().catch(() => {});
     } else {

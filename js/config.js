@@ -53,7 +53,7 @@ window.BODA = {
       titulo: "Nuestra primera cita",
       texto:
         "Llegó julio y con él, la primera cita. Hubo nervios, risas y una plática que no quería terminar. Esa noche los dos volvimos a casa con la misma certeza: habría una segunda, y muchas más.",
-      foto: "assets/img/fotos/historia-2.jpg",
+      foto: "assets/img/fotos/galeria-4.jpg",
     },
     {
       fecha: "Desde 2017",
@@ -114,7 +114,7 @@ window.BODA = {
     "assets/img/fotos/galeria-1.jpg",
     "assets/img/fotos/galeria-2.jpg",
     "assets/img/fotos/galeria-3.jpg",
-    "assets/img/fotos/galeria-4.jpg",
+    "assets/img/fotos/historia-2.jpg",
     "assets/img/fotos/galeria-5.jpg",
     "assets/img/fotos/galeria-6.jpg",
     "assets/img/fotos/galeria-7.jpg",
@@ -125,7 +125,8 @@ window.BODA = {
   /* ---------------- Música ----------------
      Si pones un archivo (ej. "assets/audio/cancion.mp3") se reproduce en loop.
      Si se deja vacío, suena una melodía ambiental generada en el navegador. */
-  musica: "",
+  // Clair de lune (Debussy), interpretada por Laurens Goedhart (2011) · dominio público · Wikimedia Commons
+  musica: "assets/audio/clair-de-lune.mp3",
 
   /* ---------------- RSVP / Google Sheets ----------------
      Pega aquí la URL del Web App de Apps Script (ver apps-script/LEEME.md).
