@@ -116,6 +116,7 @@
   $("#gallery").innerHTML = C.galeria
     .map((src) => `<figure class="photo rv"><img src="${esc(src)}" alt="" loading="lazy"></figure>`)
     .join("");
+  if (C.subirFotos) $("#uploadFotos").hidden = false;
 
   /* ---------------- 2. Motor de scroll ---------------- */
   const world = $("#world");

@@ -11,13 +11,13 @@ window.BODA = {
   },
 
   // Fecha y hora de la ceremonia (formato ISO, hora local)
-  fecha: "2027-01-23T17:00:00",       // usada por la cuenta regresiva
-  fechaTexto: "Sábado 23 enero de 2027",
+  fecha: "2027-01-23T15:00:00",       // usada por la cuenta regresiva
+  fechaTexto: "Sábado 23 de enero de 2027",
 
-  frase: "Y en medio de todo, nos encontramos.",
+  frase: "De todos los caminos posibles, el mejor fue el que nos llevó el uno al otro.",
 
   // Foto principal (portada y pantalla de entrada)
-  portada: "assets/img/fotos/portada.jpg",
+  portada: "assets/img/fotos/portada-boda.jpg",
 
   /* ---------------- Los novios ----------------
      Un par de fotos de cada quien (puedes poner más de 2).
@@ -26,14 +26,14 @@ window.BODA = {
     {
       nombre: "Héctor",
       rol: "El novio",
-      texto: "Unas líneas sobre él: lo que le apasiona, cómo es y qué lo hace sonreír. Texto de ejemplo.",
-      fotos: ["assets/img/fotos/novio-1.jpg", "assets/img/fotos/novio-2.jpg"],
+      texto: "Amante de las motos y de todo lo que tenga motor. Puede pasar horas hablando de autos, pero desde que la conoció, su tema favorito es ella. Tranquilo, curioso y siempre listo para la siguiente rodada… ahora con copiloto para toda la vida.",
+      fotos: ["assets/img/fotos/novio-0.jpg", "assets/img/fotos/novio-1.jpg", "assets/img/fotos/novio-2.jpg"],
     },
     {
       nombre: "Xoch",
       rol: "La novia",
-      texto: "Unas líneas sobre ella: lo que le apasiona, cómo es y qué la hace sonreír. Texto de ejemplo.",
-      fotos: ["assets/img/fotos/novia-1.jpg", "assets/img/fotos/novia-2.jpg"],
+      texto: "Apasionada de la medicina y del estudio: cuida a los demás con el mismo corazón con el que ama. Le encanta manejar sin prisa, descubrir lugares nuevos y empezar el día con ejercicio. Fuerte, dulce y valiente, es la persona con la que él quiere recorrer cada kilómetro.",
+      fotos: ["assets/img/fotos/novia-0.jpg", "assets/img/fotos/novia-1.jpg", "assets/img/fotos/novia-2.jpg"],
     },
   ],
 
@@ -42,32 +42,32 @@ window.BODA = {
      foto: ruta a la imagen (fotos en assets/img/fotos/) */
   historia: [
     {
-      fecha: "2019",
+      fecha: "Marzo 2017",
       titulo: "Cómo nos conocimos",
       texto:
-        "Aquí va el inicio de nuestra historia: el lugar, el momento y esa primera impresión que ninguno de los dos olvida. Este texto es de ejemplo y lo cambiaremos después.",
+        "Fue en marzo de 2017. Ninguno de los dos lo estaba buscando, pero bastó una plática para sentir que algo había cambiado. A veces la vida te pone a la persona correcta en el momento justo, y tú solo tienes que darte cuenta.",
       foto: "assets/img/fotos/historia-1.jpg",
     },
     {
-      fecha: "2020",
+      fecha: "Julio 2017",
       titulo: "Nuestra primera cita",
       texto:
-        "La primera cita, los nervios, la plática que se alargó hasta tarde y la certeza de que habría una segunda.",
+        "Llegó julio y con él, la primera cita. Hubo nervios, risas y una plática que no quería terminar. Esa noche los dos volvimos a casa con la misma certeza: habría una segunda, y muchas más.",
       foto: "assets/img/fotos/historia-2.jpg",
     },
     {
-      fecha: "2022",
+      fecha: "Desde 2017",
       titulo: "Aventuras juntos",
       texto:
-        "Viajes, mudanzas, risas y días difíciles que nos hicieron más fuertes. Cada paso, de la mano.",
-      foto: "assets/img/fotos/historia-3.jpg",
+        "Desde entonces hemos sumado kilómetros: carreteras, montañas, lugares nuevos y días de estudio y desvelo. Él al volante o en la moto, ella eligiendo el próximo destino. Aprendimos que no importa el camino, siempre que sea juntos.",
+      foto: "assets/img/fotos/historia-aventura.jpg",
     },
     {
-      fecha: "2026",
+      fecha: "Enero 2026",
       titulo: "La propuesta",
       texto:
-        "Y un día, con el corazón acelerado, llegó la pregunta. La respuesta ya la saben.",
-      foto: "assets/img/fotos/historia-4.jpg",
+        "En enero de 2026, con nervios y el corazón en la mano, llegó la pregunta más importante de nuestras vidas. Ella dijo que sí, y desde ese día no hemos dejado de contar los días para este momento.",
+      foto: "assets/img/fotos/historia-propuesta.jpg",
     },
   ],
 
@@ -84,7 +84,7 @@ window.BODA = {
   eventos: [
     {
       tipo: "Ceremonia religiosa",
-      hora: "Horario por confirmar",           // TODO: hora de la misa
+      hora: "15:00 horas",
       lugar: "Parroquia y Exconvento San Agustín de Hipona",
       direccion: "Calz. de los Agustinos s/n, Centro, 55870 Acolman de Nezahualcóyotl, Méx.",
       coords: [19.6323706, -98.9128511],       // para el mapa embebido
@@ -94,7 +94,7 @@ window.BODA = {
     },
     {
       tipo: "Comida y fiesta",
-      hora: "Horario por confirmar",           // TODO: hora de la recepción
+      hora: "16:00 horas",
       lugar: "Ex Hacienda San Pedro",
       direccion: "Manzana 041, 55894 Acolman de Nezahualcóyotl, Méx.",
       coords: [19.6234492, -98.8911685],
@@ -105,10 +105,12 @@ window.BODA = {
 
   vestimenta: {
     codigo: "Formal",
-    nota: "Te sugerimos tonos de nuestra paleta. Por favor reserva el blanco y marfil para la novia.",
+    nota: "Nos encantaría verte en los tonos de nuestra paleta. Con cariño, te pedimos reservar el blanco y el marfil para la novia.",
   },
 
   galeria: [
+    "assets/img/fotos/galeria-pareja-1.jpg",
+    "assets/img/fotos/galeria-pareja-2.jpg",
     "assets/img/fotos/galeria-1.jpg",
     "assets/img/fotos/galeria-2.jpg",
     "assets/img/fotos/galeria-3.jpg",
@@ -129,12 +131,22 @@ window.BODA = {
      Pega aquí la URL del Web App de Apps Script (ver apps-script/LEEME.md).
      Mientras esté vacío, la página funciona en MODO DEMO con los códigos
      de abajo y guarda las respuestas sólo en este navegador. */
-  rsvpEndpoint: "",
-  fechaLimiteRsvp: "23 de enero de 2027",
-  maxExtras: 4, // máximo de personas adicionales que se pueden solicitar
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbxtKMqMYAntEqu15mMacbBgcmLMOi3dtXMqP-rrrGtMamH2x-0GxiBUAE8P14tQ9AD-RQ/exec",
+
+  /* ---------------- Fotos de los invitados ----------------
+     Los invitados suben fotos desde la página con su código; el Apps Script
+     las guarda en la carpeta de Drive (FOTOS_FOLDER_ID en Code.gs).
+     Los invitados nunca ven la carpeta, así que no pueden borrar nada.
+     false = se oculta el botón. */
+  subirFotos: true,
+  maxFotos: 30, // fotos por envío
+  fechaLimiteRsvp: "10 de enero de 2027",
+  maxAcompanantes: 3, // tope por invitación: el invitado + 3 (incluye adicionales solicitados)
+  maxExtras: 3, // máximo de personas adicionales que se pueden solicitar
 
   demoInvitados: {
     DEMO01: { nombre: "Familia Ejemplo", pases: 2 },
     DEMO02: { nombre: "Juan Pérez", pases: 2 },
+    DEMO03: { nombre: "Familia Prueba", pases: 4 },
   },
 };

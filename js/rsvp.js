@@ -124,7 +124,12 @@
   });
 
   /* ---------------- Paso 2: respuesta ---------------- */
+  const MAX_ACOMP = C.maxAcompanantes ?? 3;
+  const pasesEf = (p) => Math.min(Math.max(1, p || 2), 1 + MAX_ACOMP);
+  let numAcomp = 0;
+
   function paseLabel(p) {
+    p = pasesEf(p);
     if (p <= 1) return "Pase individual";
     if (p === 2) return "Pase doble · tú + 1";
     return `Pase para ${p} personas`;
@@ -137,15 +142,17 @@
     fResp.querySelector("[data-pase]").textContent = paseLabel(inv.pases);
     fResp.querySelector("[data-prev]").hidden = !prev;
 
-    // Campos para los acompañantes incluidos en el pase (pases - 1)
+    // Número de acompañantes incluidos en el pase (pases - 1, máximo MAX_ACOMP)
     acompBox.innerHTML = "";
-    const n = Math.max(0, inv.pases - 1);
-    for (let i = 0; i < n; i++) {
-      const lab = document.createElement("label");
-      lab.className = "field";
-      lab.innerHTML = `<span>${n === 1 ? "Nombre de tu acompañante" : "Acompañante " + (i + 1)} <small>(opcional)</small></span>
-        <input name="acompanante" maxlength="80" autocomplete="off" placeholder="Nombre y apellido" />`;
-      acompBox.appendChild(lab);
+    const n = pasesEf(inv.pases) - 1;
+    numAcomp = 0;
+    if (n > 0) {
+      const opts = Array.from({ length: n + 1 }, (_, i) =>
+        `<label><input type="radio" name="numAcomp" value="${i}"${i === 0 ? " checked" : ""} /><span><b>${i}</b></span></label>`).join("");
+      acompBox.innerHTML = `<div class="field"><span>¿Cuántas personas te acompañan?</span>
+        <div class="choice count" style="--n:${n + 1}">${opts}</div>
+        <small class="muted small">Tu pase incluye hasta ${n} ${n === 1 ? "acompañante" : "acompañantes"}.</small></div>
+        <div id="acompNombres"></div>`;
     }
 
     extrasList.innerHTML = "";
@@ -157,8 +164,10 @@
       const radio = fResp.querySelector(`input[name=asiste][value=${prev.asiste ? "si" : "no"}]`);
       if (radio) radio.checked = true;
       ifYes.hidden = !prev.asiste;
-      const inputs = acompBox.querySelectorAll("input");
-      (prev.acompanantes || []).forEach((v, i) => inputs[i] && (inputs[i].value = v));
+      const num = Math.min(n, Math.max(0, prev.numAcompanantes ?? (prev.acompanantes || []).length));
+      const r = acompBox.querySelector(`input[name=numAcomp][value="${num}"]`);
+      if (r) r.checked = true;
+      setNumAcomp(num, prev.acompanantes || []);
       const ex = prev.extras || [];
       if (ex.length) {
         wantExtras.checked = true;
@@ -167,9 +176,39 @@
       }
       fResp.mensaje.value = prev.mensaje || "";
     }
+    syncExtras();
+  }
+
+  // Campos de nombre según el número de acompañantes elegido
+  function setNumAcomp(num, nombres) {
+    const box = document.getElementById("acompNombres");
+    if (!box) return;
+    const prev = nombres || [...box.querySelectorAll("input")].map((i) => i.value);
+    numAcomp = num;
+    box.innerHTML = "";
+    for (let i = 0; i < num; i++) {
+      const lab = document.createElement("label");
+      lab.className = "field";
+      lab.innerHTML = `<span>${num === 1 ? "Nombre de tu acompañante" : "Acompañante " + (i + 1)} <small>(opcional)</small></span>
+        <input name="acompanante" maxlength="80" autocomplete="off" placeholder="Nombre y apellido" />`;
+      lab.querySelector("input").value = prev[i] || "";
+      box.appendChild(lab);
+    }
+    syncExtras();
+  }
+  // Las personas adicionales también cuentan para el tope de MAX_ACOMP
+  const extrasMax = () => Math.max(0, Math.min(C.maxExtras ?? MAX_ACOMP, MAX_ACOMP - numAcomp));
+  function syncExtras() {
+    const max = extrasMax();
+    fResp.querySelector(".extras-box").hidden = max === 0;
+    addExtra.hidden = extrasList.children.length >= max;
   }
 
   fResp.addEventListener("change", (e) => {
+    if (e.target.name === "numAcomp") {
+      setNumAcomp(Number(e.target.value));
+      window.SFX && SFX.tick();
+    }
     if (e.target.name === "asiste") {
       ifYes.hidden = e.target.value !== "si";
       window.SFX && SFX.tick();
@@ -182,8 +221,8 @@
   });
 
   function addExtraRow(value = "", estado) {
-    if (extrasList.children.length >= C.maxExtras) {
-      err(fResp, `Puedes solicitar hasta ${C.maxExtras} personas adicionales.`);
+    if (extrasList.children.length >= extrasMax()) {
+      err(fResp, `Máximo ${MAX_ACOMP} acompañantes por invitación, contando a las personas adicionales.`);
       return;
     }
     const li = document.createElement("li");
@@ -199,10 +238,11 @@
     li.querySelector(".rm").onclick = () => {
       li.remove();
       if (!extrasList.children.length) { wantExtras.checked = false; extrasBox.hidden = true; }
+      syncExtras();
     };
     extrasList.appendChild(li);
     if (!value) li.querySelector("input").focus();
-    addExtra.hidden = extrasList.children.length >= C.maxExtras;
+    syncExtras();
   }
   addExtra.addEventListener("click", () => addExtraRow());
 
@@ -218,15 +258,19 @@
     if (!asiste) return err(fResp, "Cuéntanos si podrás acompañarnos.");
     const si = asiste.value === "si";
     const clean = (s) => s.trim().replace(/\s+/g, " ");
-    const acompanantes = si ? [...acompBox.querySelectorAll("input")].map((i) => clean(i.value)).filter(Boolean) : [];
+    const num = si ? numAcomp : 0;
+    const acompanantes = si ? [...acompBox.querySelectorAll("input[name=acompanante]")].map((i) => clean(i.value)).filter(Boolean) : [];
     const extras = si && wantExtras.checked
       ? [...extrasList.querySelectorAll("input")].map((i) => clean(i.value)).filter(Boolean)
       : [];
     if (si && wantExtras.checked && !extras.length) return err(fResp, "Escribe el nombre de cada persona adicional o desmarca la opción.");
+    if (num + extras.length > MAX_ACOMP)
+      return err(fResp, `Máximo ${MAX_ACOMP} acompañantes por invitación (tú + ${MAX_ACOMP}), contando a las personas adicionales.`);
 
     const data = {
       codigo: invitado.codigo,
       asiste: si,
+      numAcompanantes: num,
       acompanantes,
       extras,
       mensaje: clean(fResp.mensaje.value || ""),
@@ -252,7 +296,7 @@
     const t = modal.querySelector("[data-gracias-title]");
     const p = modal.querySelector("[data-gracias-text]");
     if (d.asiste) {
-      const total = 1 + d.acompanantes.length;
+      const total = 1 + d.numAcompanantes;
       t.textContent = "¡Te esperamos!";
       let txt = `Confirmamos ${total} ${total === 1 ? "lugar" : "lugares"} para ${invitado.nombre}.`;
       if (d.extras.length) {
@@ -268,6 +312,7 @@
 
   /* ---------------- API pública ---------------- */
   window.RSVP = {
+    lookup: api.lookup,
     open,
     close,
     alreadyAnswered: () => !!localStorage.getItem(LS_KEY),

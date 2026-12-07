@@ -131,7 +131,7 @@
           <img class="decor deco-tl" src="assets/img/flores-ramita.svg" alt="" />
           <img class="decor deco-br" src="assets/img/flores-esquina-2.svg" alt="" />
           <h2 class="block sec-title rv" style="--c:var(--moss)"><span>01</span>Los novios</h2>
-          <p class="lead rv">Dos historias que se volvieron una.</p>
+          <p class="lead rv">Dos caminos distintos que, sin saberlo, iban hacia el mismo lugar.</p>
           <div class="couple" id="couple"></div>
         </section>
 
@@ -172,6 +172,11 @@
         <section id="galeria" class="sec">
           <h2 class="block sec-title rv" style="--c:var(--mushroom)"><span>06</span>Galería</h2>
           <div class="gallery" id="gallery"></div>
+          <div class="upload-fotos rv" id="uploadFotos" hidden>
+            <p class="lead">Ayúdanos a guardar cada momento</p>
+            <p class="note">Las fotos que tú tomes serán recuerdos que nosotros no alcanzaremos a ver. Compártelas aquí y vuélvelas parte de nuestra historia.</p>
+            <button class="btn btn-primary" type="button" data-open-fotos>Subir mis fotos</button>
+          </div>
         </section>
 
         <!-- 06 RSVP -->
@@ -179,13 +184,13 @@
           <img class="decor deco-tl" src="assets/img/flores-esquina.svg" alt="" />
           <img class="decor deco-br" src="assets/img/flores-esquina-2.svg" alt="" />
           <h2 class="block sec-title rv" style="--c:var(--wine)"><span>07</span>Confirma tu asistencia</h2>
-          <p class="lead rv">Tu presencia es nuestro mejor regalo.</p>
+          <p class="lead rv">Queremos compartir este día con las personas que nos han acompañado en el camino. Tu presencia es nuestro mejor regalo.</p>
           <p class="note rv">Por favor confirma antes del <strong data-bind="fechaLimiteRsvp"></strong>.</p>
           <button class="btn btn-primary rv" data-open-rsvp>Confirmar asistencia</button>
           <footer class="footer rv">
             <img class="footer-flor" src="assets/img/flores-guirnalda.svg" alt="" />
             <p class="footer-initials" data-bind="iniciales"></p>
-            <p>Con amor, gracias por ser parte de nuestra historia.</p>
+            <p>Gracias por ser parte de nuestra historia. Nos vemos en el camino… y en la pista de baile.</p>
           </footer>
         </section>
 
@@ -269,11 +274,62 @@
     </div>
   </div>
 
+  <!-- ===================== MODAL FOTOS ===================== -->
+  <div id="fotosModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fotosTitle">
+    <div class="modal-backdrop" data-fclose></div>
+    <div class="modal-card">
+      <button class="modal-close" data-fclose aria-label="Cerrar">×</button>
+      <img class="modal-flor" src="assets/img/flores-guirnalda.svg" alt="" />
+
+      <!-- Paso 1: código -->
+      <form class="step" data-step="codigo" id="fotosCodigo" novalidate>
+        <p class="eyebrow">Nuestros recuerdos</p>
+        <h3 id="fotosTitle">Comparte tus fotos</h3>
+        <p class="muted">Escribe el código de tu invitación para subir tus fotos. Sólo nosotros podremos verlas.</p>
+        <label class="field">
+          <span>Código de invitación</span>
+          <input id="fotosInputCodigo" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. AB12CD" required />
+        </label>
+        <p class="form-error" data-error></p>
+        <button class="btn btn-primary btn-block" type="submit">Continuar</button>
+      </form>
+
+      <!-- Paso 2: elegir y subir -->
+      <div class="step" data-step="subir">
+        <p class="eyebrow">Nuestros recuerdos</p>
+        <h3>¡Gracias, <span data-fnombre></span>!</h3>
+        <p class="muted">Elige las fotos que quieras compartir con nosotros.</p>
+        <label class="btn btn-ghost btn-block fotos-pick">
+          <input type="file" id="fotosInput" accept="image/*" multiple hidden />
+          Elegir fotos
+        </label>
+        <ul class="fotos-list" id="fotosList"></ul>
+        <p class="form-error" data-error></p>
+        <div class="row">
+          <button class="btn btn-link" type="button" data-fback>← Otro código</button>
+          <button class="btn btn-primary" type="button" id="fotosEnviar" disabled>Subir fotos</button>
+        </div>
+      </div>
+
+      <!-- Paso 3: listo -->
+      <div class="step" data-step="listo">
+        <p class="eyebrow">Fotos recibidas</p>
+        <h3>¡Mil gracias!</h3>
+        <p class="muted" data-flisto></p>
+        <button class="btn btn-ghost btn-block" type="button" data-fmas>Subir más fotos</button>
+        <button class="btn btn-primary btn-block" type="button" data-fclose>Ver la invitación</button>
+      </div>
+
+      <div class="modal-loading" hidden><span></span></div>
+    </div>
+  </div>
+
   <div id="demoBadge" hidden>Modo demo · prueba con el código <b>DEMO01</b></div>
 
   <script src="js/config.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/rsvp.js"></script>
+  <script src="js/fotos.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

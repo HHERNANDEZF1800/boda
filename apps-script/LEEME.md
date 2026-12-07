@@ -24,3 +24,11 @@ Cuando el invitado vuelva a abrir su código verá el estado de cada persona.
 ## Liga directa por invitado (opcional)
 `https://tu-dominio.com/?codigo=AB12CD` abre el modal con el código ya escrito.
 Sirve para mandarla por WhatsApp o ponerla en un QR.
+
+## Fotos de los invitados
+Los invitados suben fotos desde la página (botón "Subir mis fotos" en la Galería) con su código.
+El script las guarda en la carpeta de Drive cuyo ID está en `FOTOS_FOLDER_ID` (`Code.gs`).
+- La carpeta debe estar **privada** (Compartir → Acceso general → Restringido): el script escribe como tú.
+- La primera vez que implementes con esta función, Google pedirá permiso de **Drive** además de Sheets.
+- Cada archivo se nombra `Invitado - CÓDIGO - fecha.jpg`.
+

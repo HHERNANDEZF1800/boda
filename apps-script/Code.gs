@@ -10,7 +10,11 @@
  * Instalación: ver LEEME.md
  */
 
-const MAX_EXTRAS = 4;
+const MAX_ACOMP = 3;  // tope por invitación: el invitado + 3 (incluye adicionales solicitados)
+const MAX_EXTRAS = 3;
+// Carpeta de Drive donde se guardan las fotos de los invitados (el ID va en la URL de la carpeta)
+const FOTOS_FOLDER_ID = "1_XEfam8uadVGT-XDEF4PFUVGh4_QTjQy";
+const MAX_FOTO_BYTES = 15 * 1024 * 1024;
 const SH = { inv: "Invitados", resp: "Respuestas", ext: "Extras" };
 
 /* ---------- Ejecutar UNA vez desde el editor para crear las hojas ---------- */
@@ -71,6 +75,7 @@ function doPost(e) {
   let body;
   try { body = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: "JSON inválido" }); }
   if (body.action === "rsvp") return json_(guardar_(body));
+  if (body.action === "foto") return json_(guardarFoto_(body));
   return json_({ ok: false, error: "Acción desconocida" });
 }
 
@@ -86,7 +91,8 @@ function buscarInvitado_(codigo) {
   const rows = sh.getDataRange().getValues();
   for (let i = 1; i < rows.length; i++) {
     if (norm_(rows[i][0]) === codigo) {
-      return { codigo, nombre: String(rows[i][1]), pases: Math.max(1, Number(rows[i][2]) || 2) };
+      const pases = Math.min(1 + MAX_ACOMP, Math.max(1, Number(rows[i][2]) || 2));
+      return { codigo, nombre: String(rows[i][1]), pases };
     }
   }
   return null;
@@ -106,6 +112,7 @@ function lookup_(raw) {
       respuesta = {
         asiste: resp[i][2] === "Sí",
         acompanantes: String(resp[i][3] || "").split(" | ").filter(Boolean),
+        numAcompanantes: resp[i][2] === "Sí" ? Math.max(0, (Number(resp[i][4]) || 1) - 1) : 0,
         mensaje: String(resp[i][6] || ""),
         extras: [],
       };
@@ -130,10 +137,14 @@ function guardar_(b) {
     if (!inv) return { ok: false, error: "Código no válido." };
 
     const asiste = b.asiste === true;
-    const acomp = asiste ? (b.acompanantes || []).map((s) => clean_(s)).filter(Boolean).slice(0, inv.pases - 1) : [];
-    const extras = asiste ? (b.extras || []).map((s) => clean_(s)).filter(Boolean).slice(0, MAX_EXTRAS) : [];
+    // Número de acompañantes: lo elegido, sin pasar del pase; si no viene, se cuentan los nombres
+    const nombres = (b.acompanantes || []).map((s) => clean_(s)).filter(Boolean);
+    const pedido = b.numAcompanantes == null ? nombres.length : Math.floor(Number(b.numAcompanantes) || 0);
+    const num = asiste ? Math.max(0, Math.min(pedido, inv.pases - 1)) : 0;
+    const acomp = nombres.slice(0, num);
+    const extras = asiste ? (b.extras || []).map((s) => clean_(s)).filter(Boolean).slice(0, Math.min(MAX_EXTRAS, MAX_ACOMP - num)) : [];
     const mensaje = clean_(b.mensaje, 500);
-    const total = asiste ? 1 + acomp.length : 0;
+    const total = asiste ? 1 + num : 0;
     const now = new Date();
 
     const ss = SpreadsheetApp.getActive();
@@ -167,4 +178,24 @@ function guardar_(b) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- Fotos de los invitados ----------
+   Recibe una foto (base64) y la guarda en la carpeta FOTOS_FOLDER_ID.
+   Sólo con un código válido; el invitado nunca tiene acceso a la carpeta. */
+function guardarFoto_(b) {
+  const codigo = norm_(b.codigo);
+  const inv = buscarInvitado_(codigo);
+  if (!inv) return { ok: false, error: "Código no válido." };
+  const mime = String(b.mime || "");
+  if (!/^image\//.test(mime)) return { ok: false, error: "Sólo se aceptan fotos." };
+  let bytes;
+  try { bytes = Utilities.base64Decode(String(b.data || "")); } catch (err) { return { ok: false, error: "Archivo dañado." }; }
+  if (!bytes.length || bytes.length > MAX_FOTO_BYTES) return { ok: false, error: "La foto es demasiado grande." };
+
+  const ext = (mime.split("/")[1] || "jpg").replace("jpeg", "jpg").replace(/[^a-z0-9]/gi, "");
+  const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyyMMdd-HHmmss");
+  const nombre = `${clean_(inv.nombre, 60)} - ${codigo} - ${stamp}-${Math.floor(Math.random() * 1e4)}.${ext}`;
+  DriveApp.getFolderById(FOTOS_FOLDER_ID).createFile(Utilities.newBlob(bytes, mime, nombre));
+  return { ok: true };
 }
