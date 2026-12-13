@@ -77,7 +77,51 @@ window.BODA = {
     titulo: "Y la familia creció",
     texto:
       "Él llegó a nuestras vidas para enseñarnos que el amor también se mide en patitas. Experto en siestas, cobijas y en robarse el corazón de todos. Por supuesto, estará presente en este gran día.",
-    foto: "assets/img/perrita.jpg",
+    fotos: [
+      "assets/img/fotos/clamidio-1.jpg",
+      "assets/img/fotos/clamidio-2.jpg",
+      "assets/img/fotos/clamidio-3.jpg",
+      "assets/img/fotos/clamidio-4.jpg",
+      "assets/img/fotos/clamidio-5.jpg",
+      "assets/img/fotos/clamidio-6.jpg",
+      "assets/img/fotos/clamidio-7.jpg",
+      "assets/img/fotos/clamidio-8.jpg",
+      "assets/img/fotos/clamidio-9.jpg",
+      "assets/img/fotos/clamidio-10.jpg",
+      "assets/img/fotos/clamidio-11.jpg",
+      "assets/img/fotos/clamidio-12.jpg",
+      "assets/img/fotos/clamidio-13.jpg",
+    ],
+  },
+
+  /* ---------------- Padres y padrinos ----------------
+     † = en memoria. Para agregar más padrinos, suma otro bloque a `padrinos`. */
+  padres: [
+    {
+      de: "Padres del novio",
+      hijo: "Héctor Omar Hernández Franco",
+      nombres: ["Santos Hernández Bautista", "Reyna Franco Franco"],
+    },
+    {
+      de: "Padres de la novia",
+      hijo: "Xochitl Cuevas Guerrero",
+      nombres: ["José Antonio Cuevas Fuentes †", "Laura Guerrero Ramírez †"],
+    },
+  ],
+  padrinos: [
+    {
+      tipo: "Padrinos de Velación",
+      nombres: ["Jerónimo Mejia Villagrán", "Verónica Alejandra Guerrero Ramírez"],
+    },
+  ],
+
+  /* ---------------- Mesa de regalos ---------------- */
+  regalos: {
+    mensaje: "Tu presencia en nuestra boda es el mejor regalo. Si deseas tener un detalle con nosotros, te ofrecemos las siguientes opciones:",
+    liverpool: {
+      codigo: "", // TODO: número de su mesa de regalos (vacío = "Próximamente")
+    },
+    sobres: "El día del evento podrás entregar tu regalo en efectivo en un sobre que te proporcionaremos.",
   },
 
   /* ---------------- El gran día ---------------- */

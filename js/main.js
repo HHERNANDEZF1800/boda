@@ -19,6 +19,7 @@
     vestimentaCodigo: C.vestimenta.codigo,
     vestimentaNota: C.vestimenta.nota,
     fechaLimiteRsvp: C.fechaLimiteRsvp,
+    regalosMensaje: C.regalos.mensaje,
   };
   $$("[data-bind]").forEach((el) => {
     const k = el.dataset.bind;
@@ -45,6 +46,34 @@
     )
     .join("");
 
+  $("#timeline").innerHTML = C.historia
+    .map(
+      (h) => `
+    <article class="chapter">
+      <div class="chapter-photo rv"><figure class="photo"><img src="${esc(h.foto)}" alt="${esc(h.titulo)}" loading="lazy"></figure></div>
+      <div class="chapter-text rv">
+        <div class="chapter-year">${esc(h.fecha)}</div>
+        <h3>${esc(h.titulo)}</h3>
+        <p>${esc(h.texto)}</p>
+      </div>
+    </article>`
+    )
+    .join("");
+
+  const m = C.mascota;
+  $("#pet").innerHTML = `
+    <div class="rv">
+      <div class="stack" tabindex="0" role="button" aria-label="Ver otra foto de ${esc(m.nombre)}">
+        ${m.fotos.map((f, k) => `<figure class="photo" style="--i:${k}"><img src="${esc(f)}" alt="${esc(m.nombre)} ${k + 1}" loading="lazy"></figure>`).join("")}
+      </div>
+    </div>
+    <div class="rv">
+      <svg class="pet-paw"><use href="#paw"/></svg>
+      <p class="pet-name">${esc(m.nombre)}</p>
+      <h3>${esc(m.titulo)}</h3>
+      <p class="muted">${esc(m.texto)}</p>
+    </div>`;
+
   // Rotar fotos de la pila: al tocar y automáticamente
   function cycle(stack) {
     const first = stack.querySelector(".photo");
@@ -64,29 +93,47 @@
     setTimeout(() => setInterval(() => cycle(st), 5200), i * 2600);
   });
 
-  $("#timeline").innerHTML = C.historia
+  /* Padres y padrinos */
+  const nombres = (l) => l.map((n) => `<li>${esc(n)}</li>`).join("");
+  $("#padres").innerHTML = C.padres
     .map(
-      (h) => `
-    <article class="chapter">
-      <div class="chapter-photo rv"><figure class="photo"><img src="${esc(h.foto)}" alt="${esc(h.titulo)}" loading="lazy"></figure></div>
-      <div class="chapter-text rv">
-        <div class="chapter-year">${esc(h.fecha)}</div>
-        <h3>${esc(h.titulo)}</h3>
-        <p>${esc(h.texto)}</p>
-      </div>
-    </article>`
+      (p) => `
+    <div class="event rv">
+      <p class="eyebrow">${esc(p.de)}</p>
+      <div class="time">${esc(p.hijo)}</div>
+      <ul class="names">${nombres(p.nombres)}</ul>
+    </div>`
+    )
+    .join("");
+  $("#padrinosList").innerHTML = C.padrinos
+    .map(
+      (p) => `
+    <div class="rv">
+      <p class="eyebrow">${esc(p.tipo)}</p>
+      <ul class="names">${nombres(p.nombres)}</ul>
+    </div>`
     )
     .join("");
 
-  const m = C.mascota;
-  $("#pet").innerHTML = `
-    <div class="rv"><figure class="photo"><img src="${esc(m.foto)}" alt="${esc(m.nombre)}" loading="lazy"></figure></div>
-    <div class="rv">
-      <svg class="pet-paw"><use href="#paw"/></svg>
-      <p class="pet-name">${esc(m.nombre)}</p>
-      <h3>${esc(m.titulo)}</h3>
-      <p class="muted">${esc(m.texto)}</p>
-    </div>`;
+  /* Mesa de regalos: tienda (opcional) y lluvia de sobres */
+  const { liverpool, sobres } = C.regalos;
+  $("#gifts").innerHTML = `
+    ${liverpool ? `
+    <div class="event rv">
+      <svg><use href="#gift"/></svg>
+      <p class="eyebrow">Mesa de regalos</p>
+      <h3>Liverpool</h3>
+      ${liverpool.codigo
+        ? `<p class="muted">Número de evento</p><p class="gift-code">${esc(liverpool.codigo)}</p>`
+        : `<p class="muted">Número de evento: próximamente.</p>`}
+    </div>` : ""}
+    ${sobres ? `
+    <div class="event rv">
+      <svg><use href="#envelope"/></svg>
+      <p class="eyebrow">Regalo en efectivo</p>
+      <h3>Lluvia de sobres</h3>
+      <p class="muted">${esc(sobres)}</p>
+    </div>` : ""}`;
 
   const icons = ["church", "glasses", "ring"];
   $("#events").innerHTML = C.eventos

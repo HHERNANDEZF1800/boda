@@ -390,8 +390,7 @@ body.menu-open #rsvpFab { visibility: hidden; }
 
 /* Familia */
 .pet { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: center; text-align: left; }
-.pet .photo { --tilt: -3deg; }
-.pet .photo img { aspect-ratio: 3 / 4; object-position: 40% 55%; }
+.pet .stack { justify-self: center; margin: 0 auto; isolation: isolate; }
 .pet-name { font-family: var(--f-script); font-size: 3.4rem; color: var(--wine); line-height: 1; margin: 0; }
 .pet h3 { font-weight: 500; font-size: 1.6rem; color: var(--moss); margin: .2em 0 .5em; }
 .pet-paw { width: 34px; height: 34px; color: var(--blush); }
@@ -417,6 +416,12 @@ body.menu-open #rsvpFab { visibility: hidden; }
 /* el iframe no recibe eventos: así no roba el scroll; el clic abre Google Maps */
 .event-map { display: block; position: relative; margin: 0 0 1.4rem; border: 1px solid var(--line); background: var(--ivory, #F7F0E6); }
 .event-map iframe { display: block; width: 100%; height: 200px; border: 0; pointer-events: none; }
+
+/* Padres, padrinos y regalos */
+.names { list-style: none; margin: .8rem 0 0; padding: 0; font-size: 1.3rem; color: var(--moss); line-height: 1.5; }
+#padres .time { line-height: 1.3; }
+.padrinos { display: grid; gap: 2rem; }
+.gift-code { font-family: var(--f-sans); font-size: 1.9rem; font-weight: 600; letter-spacing: .12em; font-variant-numeric: lining-nums; color: var(--wine); margin: 0; }
 
 /* Vestimenta */
 .dress-code { font-family: var(--f-script); font-size: 3.6rem; color: var(--wine); margin: 0 0 1.5rem; line-height: 1; }
@@ -683,6 +688,11 @@ body.view-diagonal .deco-bl { transform: translateZ(26px) rotate(90deg); }
 .person:last-child .stack .photo { --tilt: calc(var(--i) * -5deg + 2deg); transform: rotate(var(--tilt)) translate(calc(var(--i) * -14px), calc(var(--i) * 6px)); }
 .person:last-child .stack .photo.out { transform: translate(60%, -8%) rotate(14deg); }
 .stack:hover .photo:first-child { transform: rotate(0) scale(1.02); }
+
+.pet .stack .photo { --j: min(var(--i), 2); z-index: calc(30 - var(--i)); --tilt: calc(var(--j) * 5deg - 3deg); transform: rotate(var(--tilt)) translate(calc(var(--j) * 14px), calc(var(--j) * 6px)); }
+.pet .stack .photo:nth-child(n+4) { opacity: 0; } /* evita que se sumen las sombras */
+.pet .stack .photo.out { transform: translate(-60%, -8%) rotate(-14deg); }
+.pet .stack:hover .photo:first-child { transform: rotate(0) scale(1.02); }
 
 /* ---------- Modal ---------- */
 .modal-flor { width: 260px; margin: -20px auto -6px; display: block; }

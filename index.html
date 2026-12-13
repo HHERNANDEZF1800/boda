@@ -30,6 +30,8 @@
     <symbol id="ring" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="28" r="11"/><circle cx="30" cy="28" r="11"/><path d="M14 13l4-6h12l4 6-10 6z"/></g></symbol>
     <symbol id="church" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 4v8M20 8h8M14 22l10-10 10 10v20H14z"/><path d="M20 42v-8a4 4 0 0 1 8 0v8"/><path d="M6 42h36"/></g></symbol>
     <symbol id="glasses" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 6h10l-1 12a4 4 0 0 1-8 0zM28 6h10l-1 12a4 4 0 0 1-8 0z"/><path d="M15 22v16M33 22v16M10 38h10M28 38h10"/></g></symbol>
+    <symbol id="envelope" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="11" width="36" height="26" rx="2"/><path d="M6 13l18 14 18-14"/><path d="M24 34c-5-3-6-5-6-6.5a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 1.500-1 3.500-6 6.500z" fill="var(--paper)"/></g></symbol>
+    <symbol id="gift" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 18h32v8H8zM11 26v16h26V26M24 18v24"/><path d="M24 18c-12 0-12-12-6-11 4 .7 6 6 6 11zM24 18c12 0 12-12 6-11-4 .7-6 6-6 11z"/></g></symbol>
     <symbol id="paw" viewBox="0 0 48 48"><g fill="currentColor"><ellipse cx="24" cy="32" rx="9" ry="7"/><circle cx="12" cy="22" r="4"/><circle cx="19" cy="14" r="4"/><circle cx="29" cy="14" r="4"/><circle cx="36" cy="22" r="4"/></g></symbol>
   </svg>
 
@@ -66,10 +68,12 @@
       <li><a href="#novios" data-goto="novios"><span>01</span>Los novios</a></li>
       <li><a href="#historia" data-goto="historia"><span>02</span>Historia</a></li>
       <li><a href="#familia" data-goto="familia"><span>03</span>Familia</a></li>
-      <li><a href="#dia" data-goto="dia"><span>04</span>El gran día</a></li>
-      <li><a href="#vestimenta" data-goto="vestimenta"><span>05</span>Vestimenta</a></li>
-      <li><a href="#galeria" data-goto="galeria"><span>06</span>Galería</a></li>
-      <li><a href="#rsvp" data-goto="rsvp"><span>07</span>Confirmar</a></li>
+      <li><a href="#padrinos" data-goto="padrinos"><span>04</span>Padrinos</a></li>
+      <li><a href="#dia" data-goto="dia"><span>05</span>El gran día</a></li>
+      <li><a href="#vestimenta" data-goto="vestimenta"><span>06</span>Vestimenta</a></li>
+      <li><a href="#regalos" data-goto="regalos"><span>07</span>Regalos</a></li>
+      <li><a href="#galeria" data-goto="galeria"><span>08</span>Galería</a></li>
+      <li><a href="#rsvp" data-goto="rsvp"><span>09</span>Confirmar</a></li>
     </ul>
     <div class="nav-controls">
       <div class="ctrl">
@@ -150,11 +154,21 @@
           <div class="pet" id="pet"></div>
         </section>
 
+        <!-- PADRES Y PADRINOS -->
+        <section id="padrinos" class="sec panel panel-paper">
+          <img class="decor deco-tr" src="assets/img/flores-ramita.svg" alt="" />
+          <h2 class="block sec-title rv" style="--c:var(--wine)"><span>04</span>Padres y padrinos</h2>
+          <p class="lead rv">Con la bendición de Dios y de nuestros padres</p>
+          <div class="events" id="padres"></div>
+          <svg class="sprig rv"><use href="#sprig"/></svg>
+          <div class="padrinos" id="padrinosList"></div>
+        </section>
+
         <!-- 03 EL GRAN DÍA -->
         <section id="dia" class="sec panel panel-sage">
           <img class="decor deco-tr" src="assets/img/flores-ramita.svg" alt="" />
           <img class="decor deco-bl" src="assets/img/flores-esquina-2.svg" alt="" />
-          <h2 class="block sec-title rv" style="--c:var(--moss)"><span>04</span>El gran día</h2>
+          <h2 class="block sec-title rv" style="--c:var(--moss)"><span>05</span>El gran día</h2>
           <p class="lead rv" data-bind="fechaTexto"></p>
           <div class="events" id="events"></div>
         </section>
@@ -162,15 +176,23 @@
         <!-- 04 VESTIMENTA -->
         <section id="vestimenta" class="sec panel panel-paper">
           <img class="decor deco-tl" src="assets/img/flores-ramita.svg" alt="" />
-          <h2 class="block sec-title rv" style="--c:var(--sage)"><span>05</span>Código de vestimenta</h2>
+          <h2 class="block sec-title rv" style="--c:var(--sage)"><span>06</span>Código de vestimenta</h2>
           <p class="dress-code rv" data-bind="vestimentaCodigo"></p>
           <div class="swatches rv" id="swatches"></div>
           <p class="note rv" data-bind="vestimentaNota"></p>
         </section>
 
+        <!-- MESA DE REGALOS -->
+        <section id="regalos" class="sec panel panel-blush">
+          <img class="decor deco-tl" src="assets/img/flores-ramita.svg" alt="" />
+          <h2 class="block sec-title rv" style="--c:var(--amber)"><span>07</span>Mesa de regalos</h2>
+          <p class="lead rv" data-bind="regalosMensaje"></p>
+          <div class="events" id="gifts"></div>
+        </section>
+
         <!-- 05 GALERÍA -->
         <section id="galeria" class="sec">
-          <h2 class="block sec-title rv" style="--c:var(--mushroom)"><span>06</span>Galería</h2>
+          <h2 class="block sec-title rv" style="--c:var(--mushroom)"><span>08</span>Galería</h2>
           <div class="gallery" id="gallery"></div>
           <div class="upload-fotos rv" id="uploadFotos" hidden>
             <p class="lead">Ayúdanos a guardar cada momento</p>
@@ -183,7 +205,7 @@
         <section id="rsvp" class="sec rsvp-sec panel panel-moss">
           <img class="decor deco-tl" src="assets/img/flores-esquina.svg" alt="" />
           <img class="decor deco-br" src="assets/img/flores-esquina-2.svg" alt="" />
-          <h2 class="block sec-title rv" style="--c:var(--wine)"><span>07</span>Confirma tu asistencia</h2>
+          <h2 class="block sec-title rv" style="--c:var(--wine)"><span>09</span>Confirma tu asistencia</h2>
           <p class="lead rv">Queremos compartir este día con las personas que nos han acompañado en el camino. Tu presencia es nuestro mejor regalo.</p>
           <p class="note rv">Por favor confirma antes del <strong data-bind="fechaLimiteRsvp"></strong>.</p>
           <button class="btn btn-primary rv" data-open-rsvp>Confirmar asistencia</button>
