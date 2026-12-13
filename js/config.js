@@ -95,7 +95,7 @@ window.BODA = {
   },
 
   /* ---------------- Padres y padrinos ----------------
-     † = en memoria. Para agregar más padrinos, suma otro bloque a `padrinos`. */
+     † delante del nombre = en memoria (se dibuja una cruz). Para agregar más padrinos, suma otro bloque a `padrinos`. */
   padres: [
     {
       de: "Padres del novio",
@@ -105,7 +105,7 @@ window.BODA = {
     {
       de: "Padres de la novia",
       hijo: "Xochitl Cuevas Guerrero",
-      nombres: ["José Antonio Cuevas Fuentes †", "Laura Guerrero Ramírez †"],
+      nombres: ["† José Antonio Cuevas Fuentes", "† Laura Guerrero Ramírez"],
     },
   ],
   padrinos: [
@@ -119,7 +119,9 @@ window.BODA = {
   regalos: {
     mensaje: "Tu presencia en nuestra boda es el mejor regalo. Si deseas tener un detalle con nosotros, te ofrecemos las siguientes opciones:",
     liverpool: {
-      codigo: "", // TODO: número de su mesa de regalos (vacío = "Próximamente")
+      codigo: "60086215", // número de evento (vacío = "Próximamente")
+      url: "https://mesaderegalos.liverpool.com.mx/milistaderegalos/60086215",
+      qr: "assets/img/qr-liverpool.svg", // si cambia la url, regenerar: qrencode -t SVG -o <archivo> "<url>"
     },
     sobres: "El día del evento podrás entregar tu regalo en efectivo en un sobre que te proporcionaremos.",
   },

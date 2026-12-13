@@ -94,7 +94,8 @@
   });
 
   /* Padres y padrinos */
-  const nombres = (l) => l.map((n) => `<li>${esc(n)}</li>`).join("");
+  // "† Nombre" (en memoria): la cruz se dibuja con CSS para que no salga como emoji
+  const nombres = (l) => l.map((n) => `<li>${esc(n).replace(/^†\s*/, '<i class="cruz" role="img" aria-label="En memoria de"></i>')}</li>`).join("");
   $("#padres").innerHTML = C.padres
     .map(
       (p) => `
@@ -124,7 +125,10 @@
       <p class="eyebrow">Mesa de regalos</p>
       <h3>Liverpool</h3>
       ${liverpool.codigo
-        ? `<p class="muted">Número de evento</p><p class="gift-code">${esc(liverpool.codigo)}</p>`
+        ? `<p class="muted">Número de evento</p><p class="gift-code">${esc(liverpool.codigo)}</p>
+      <a class="gift-qr" href="${esc(liverpool.url)}" target="_blank" rel="noopener"><img src="${esc(liverpool.qr)}" alt="Código QR de la mesa de regalos" width="170" height="170"></a>
+      <p class="muted small">Escanea el código o toca el botón</p>
+      <a class="btn btn-ghost btn-sm" href="${esc(liverpool.url)}" target="_blank" rel="noopener">Ver mesa de regalos</a>`
         : `<p class="muted">Número de evento: próximamente.</p>`}
     </div>` : ""}
     ${sobres ? `
