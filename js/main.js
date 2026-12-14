@@ -248,15 +248,19 @@
     body.classList.toggle("view-diagonal", v === "diagonal");
     body.classList.toggle("view-vertical", v === "vertical");
     viewBtn.classList.toggle("is-b", v === "vertical");
-    try { localStorage.setItem("boda-view", v); } catch (e) {}
     // el ancho de la columna puede cambiar entre vistas (móvil): volver a medir
     if (typeof measure === "function" && worldH) { measure(); target = window.scrollY; }
     if (sound) window.SFX && SFX.whoosh();
   }
-  let savedView = "diagonal";
-  try { savedView = localStorage.getItem("boda-view") || "diagonal"; } catch (e) {}
+  // Vertical por defecto; solo se recuerda la vista si se eligió con el botón
+  let savedView = "vertical";
+  try { savedView = localStorage.getItem("boda-vista") || "vertical"; } catch (e) {}
   setView(savedView);
-  viewBtn.addEventListener("click", () => setView(body.classList.contains("view-diagonal") ? "vertical" : "diagonal", true));
+  viewBtn.addEventListener("click", () => {
+    const v = body.classList.contains("view-diagonal") ? "vertical" : "diagonal";
+    setView(v, true);
+    try { localStorage.setItem("boda-vista", v); } catch (e) {}
+  });
 
   /* ---------------- 4. Sonido ---------------- */
   const soundBtn = $("#soundToggle");

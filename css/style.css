@@ -449,6 +449,8 @@ body.menu-open #rsvpFab { visibility: hidden; }
 /* RSVP + footer */
 .rsvp-sec { padding-bottom: 80px; }
 .footer { margin-top: 90px; color: var(--ink-soft); font-size: 1rem; }
+.footer-credit { font-size: .75rem; opacity: .75; }
+.footer-credit a { color: inherit; }
 .footer-initials { font-family: var(--f-script); font-size: 3rem; color: var(--wine); margin: 0; line-height: 1.2; }
 
 /* ==========================================================================

@@ -171,8 +171,9 @@ window.BODA = {
   /* ---------------- Música ----------------
      Si pones un archivo (ej. "assets/audio/cancion.mp3") se reproduce en loop.
      Si se deja vacío, suena una melodía ambiental generada en el navegador. */
-  // Clair de lune (Debussy), interpretada por Laurens Goedhart (2011) · dominio público · Wikimedia Commons
-  musica: "assets/audio/clair-de-lune.mp3",
+  // Salut d'amour (Elgar), interpretada por Emanuel Salvador y Pau Casan (2011) · CC BY 3.0 · Wikimedia Commons
+  // La licencia exige el crédito: está en el pie de página de index.html (cambiarlo si cambia la canción).
+  musica: "assets/audio/salut-d-amour.mp3",
 
   /* ---------------- RSVP / Google Sheets ----------------
      Pega aquí la URL del Web App de Apps Script (ver apps-script/LEEME.md).
