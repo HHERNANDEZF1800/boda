@@ -16,8 +16,10 @@ window.BODA = {
 
   frase: "De todos los caminos posibles, el mejor fue el que nos llevó el uno al otro.",
 
-  // Foto principal (portada y pantalla de entrada)
-  portada: "assets/img/fotos/portada-boda.jpg",
+  // Foto de la portada (sección "Inicio", al entrar al sitio)
+  portada: "assets/img/fotos/portada-hero.jpg",
+  // Foto de la pantalla de entrada (antes de abrir la invitación); distinta a la portada
+  entrada: "assets/img/fotos/entrada.jpg",
 
   /* ---------------- Los novios ----------------
      Un par de fotos de cada quien (puedes poner más de 2).
@@ -27,13 +29,13 @@ window.BODA = {
       nombre: "Héctor",
       rol: "El novio",
       texto: "Amante de las motos y de todo lo que tenga motor. Puede pasar horas hablando de autos, pero desde que la conoció, su tema favorito es ella. Tranquilo, curioso y siempre listo para la siguiente rodada… ahora con copiloto para toda la vida.",
-      fotos: ["assets/img/fotos/novio-0.jpg", "assets/img/fotos/novio-1.jpg", "assets/img/fotos/novio-2.jpg"],
+      fotos: ["assets/img/fotos/novio-v2-1.jpg", "assets/img/fotos/novio-v2-2.jpg", "assets/img/fotos/novio-v2-3.jpg"],
     },
     {
       nombre: "Xoch",
       rol: "La novia",
       texto: "Apasionada de la medicina y del estudio: cuida a los demás con el mismo corazón con el que ama. Le encanta manejar sin prisa, descubrir lugares nuevos y empezar el día con ejercicio. Fuerte, dulce y valiente, es la persona con la que él quiere recorrer cada kilómetro.",
-      fotos: ["assets/img/fotos/novia-0.jpg", "assets/img/fotos/novia-1.jpg", "assets/img/fotos/novia-2.jpg"],
+      fotos: ["assets/img/fotos/novia-v2-1.jpg", "assets/img/fotos/novia-v2-2.jpg", "assets/img/fotos/novia-v2-3.jpg"],
     },
   ],
 
@@ -91,6 +93,8 @@ window.BODA = {
       "assets/img/fotos/clamidio-11.jpg",
       "assets/img/fotos/clamidio-12.jpg",
       "assets/img/fotos/clamidio-13.jpg",
+      "assets/img/fotos/clamidio-14.jpg",
+      "assets/img/fotos/clamidio-15.jpg",
     ],
   },
 

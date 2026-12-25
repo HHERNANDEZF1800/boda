@@ -15,6 +15,14 @@ const MAX_EXTRAS = 3;
 // Carpeta de Drive donde se guardan las fotos de los invitados (el ID va en la URL de la carpeta)
 const FOTOS_FOLDER_ID = "1IDNcdKZHJi1BCYGDjLpiKD6BsasgMlG6";
 const MAX_FOTO_BYTES = 15 * 1024 * 1024;
+// Protección contra adivinar códigos: tras MAX_FALLOS códigos inválidos en VENTANA_SEG segundos
+// (contando a todos los visitantes juntos) se bloquean las consultas un rato.
+const LONG_CODIGO = 8;  // caracteres de los códigos NUEVOS (los ya creados siguen funcionando)
+const MAX_FALLOS = 40;
+const VENTANA_SEG = 300;
+// Tope de fotos por invitación y en total (protege tu cuota de Drive)
+const MAX_FOTOS_INV = 40;
+const MAX_FOTOS_TOTAL = 3000;
 const SH = { inv: "Invitados", resp: "Respuestas", ext: "Extras" };
 
 /* ---------- Ejecutar UNA vez desde el editor para crear las hojas ---------- */
@@ -60,7 +68,7 @@ function generarCodigosFaltantes() {
 function generarCodigo_() {
   const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // sin 0/O/1/I para evitar confusiones
   let s = "";
-  for (let i = 0; i < 6; i++) s += abc[Math.floor(Math.random() * abc.length)];
+  for (let i = 0; i < LONG_CODIGO; i++) s += abc[Math.floor(Math.random() * abc.length)];
   return s;
 }
 
@@ -98,11 +106,35 @@ function buscarInvitado_(codigo) {
   return null;
 }
 
+/* ---------- Límite de intentos fallidos (global, en caché) ---------- */
+const MSG_BLOQUEO = "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.";
+function fallos_() {
+  try {
+    const f = JSON.parse(CacheService.getScriptCache().get("fallos") || "null");
+    if (f && Date.now() - f.t < VENTANA_SEG * 1000) return f;
+  } catch (e) {}
+  return { n: 0, t: Date.now() };
+}
+function bloqueado_() { return fallos_().n >= MAX_FALLOS; }
+function registrarFallo_() {
+  const f = fallos_();
+  f.n++;
+  CacheService.getScriptCache().put("fallos", JSON.stringify(f), VENTANA_SEG);
+}
+// Busca el invitado respetando el bloqueo; devuelve { inv } o { error }
+function validar_(codigo) {
+  if (bloqueado_()) return { error: MSG_BLOQUEO };
+  const inv = buscarInvitado_(codigo);
+  if (!inv) { registrarFallo_(); return { error: "Código no válido." }; }
+  return { inv };
+}
+
 function lookup_(raw) {
   const codigo = norm_(raw);
   if (!codigo) return { ok: false, error: "Escribe tu código de invitación." };
-  const inv = buscarInvitado_(codigo);
-  if (!inv) return { ok: false, error: "No encontramos ese código. Revisa tu invitación." };
+  const v = validar_(codigo);
+  if (v.error) return { ok: false, error: v.error === "Código no válido." ? "No encontramos ese código. Revisa tu invitación." : v.error };
+  const inv = v.inv;
 
   const ss = SpreadsheetApp.getActive();
   let respuesta = null;
@@ -129,12 +161,13 @@ function lookup_(raw) {
 }
 
 function guardar_(b) {
+  const codigo = norm_(b.codigo);
+  const v = validar_(codigo);   // antes de tomar el lock
+  if (v.error) return { ok: false, error: v.error };
+  const inv = v.inv;
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const codigo = norm_(b.codigo);
-    const inv = buscarInvitado_(codigo);
-    if (!inv) return { ok: false, error: "Código no válido." };
 
     const asiste = b.asiste === true;
     // Número de acompañantes: lo elegido, sin pasar del pase; si no viene, se cuentan los nombres
@@ -185,17 +218,44 @@ function guardar_(b) {
    Sólo con un código válido; el invitado nunca tiene acceso a la carpeta. */
 function guardarFoto_(b) {
   const codigo = norm_(b.codigo);
-  const inv = buscarInvitado_(codigo);
-  if (!inv) return { ok: false, error: "Código no válido." };
-  const mime = String(b.mime || "");
-  if (!/^image\//.test(mime)) return { ok: false, error: "Sólo se aceptan fotos." };
+  const v = validar_(codigo);
+  if (v.error) return { ok: false, error: v.error };
+  const inv = v.inv;
   let bytes;
   try { bytes = Utilities.base64Decode(String(b.data || "")); } catch (err) { return { ok: false, error: "Archivo dañado." }; }
   if (!bytes.length || bytes.length > MAX_FOTO_BYTES) return { ok: false, error: "La foto es demasiado grande." };
+  // El tipo se decide por el contenido real, no por lo que declare el navegador
+  const tipo = tipoImagen_(bytes);
+  if (!tipo) return { ok: false, error: "Sólo se aceptan fotos (JPG, PNG, WebP o HEIC)." };
 
-  const ext = (mime.split("/")[1] || "jpg").replace("jpeg", "jpg").replace(/[^a-z0-9]/gi, "");
-  const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyyMMdd-HHmmss");
-  const nombre = `${clean_(inv.nombre, 60)} - ${codigo} - ${stamp}-${Math.floor(Math.random() * 1e4)}.${ext}`;
-  DriveApp.getFolderById(FOTOS_FOLDER_ID).createFile(Utilities.newBlob(bytes, mime, nombre));
-  return { ok: true };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const kInv = "fotos_" + codigo;
+    const nInv = Number(props.getProperty(kInv) || 0);
+    const nTot = Number(props.getProperty("fotos_total") || 0);
+    if (nInv >= MAX_FOTOS_INV) return { ok: false, error: "Ya alcanzaste el máximo de fotos por invitación." };
+    if (nTot >= MAX_FOTOS_TOTAL) return { ok: false, error: "Se alcanzó el límite de fotos. Escríbenos y las recibimos por otro medio." };
+
+    const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyyMMdd-HHmmss");
+    const nombre = `${clean_(inv.nombre, 60)} - ${codigo} - ${stamp}-${Math.floor(Math.random() * 1e4)}.${tipo.ext}`;
+    DriveApp.getFolderById(FOTOS_FOLDER_ID).createFile(Utilities.newBlob(bytes, tipo.mime, nombre));
+    props.setProperty(kInv, String(nInv + 1));
+    props.setProperty("fotos_total", String(nTot + 1));
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Reconoce JPEG, PNG, WebP y HEIC/HEIF por sus primeros bytes
+function tipoImagen_(b) {
+  const u = (i) => (b[i] || 0) & 0xFF;
+  const txt = (a, n) => String.fromCharCode.apply(null, Array.from({ length: n }, (_, k) => u(a + k)));
+  if (u(0) === 0xFF && u(1) === 0xD8 && u(2) === 0xFF) return { mime: "image/jpeg", ext: "jpg" };
+  if (u(0) === 0x89 && txt(1, 3) === "PNG") return { mime: "image/png", ext: "png" };
+  if (txt(0, 4) === "RIFF" && txt(8, 4) === "WEBP") return { mime: "image/webp", ext: "webp" };
+  if (txt(4, 4) === "ftyp" && /^(heic|heix|heim|heis|hevc|hevx|mif1|msf1)$/.test(txt(8, 4))) return { mime: "image/heic", ext: "heic" };
+  return null;
 }
