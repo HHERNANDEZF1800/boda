@@ -193,6 +193,9 @@ window.BODA = {
   subirFotos: true,
   maxFotos: 30, // fotos por envío
   fechaLimiteRsvp: "10 de enero de 2027",
+  // Segunda etapa (una semana antes): la página pide reconfirmar a partir de esta fecha.
+  // Debe coincidir con RECONFIRMACION_DESDE en apps-script/Code.gs.
+  reconfirmacionDesde: "2027-01-16T00:00:00-06:00",
   maxAcompanantes: 3, // tope por invitación: el invitado + 3 (incluye adicionales solicitados)
   maxExtras: 3, // máximo de personas adicionales que se pueden solicitar
 

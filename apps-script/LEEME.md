@@ -21,6 +21,16 @@ ejecutando el código anterior.
 Llegan a la hoja `Extras` con estado **Pendiente**. Cámbialo a **Aprobado** o **Rechazado**.
 Cuando el invitado vuelva a abrir su código verá el estado de cada persona.
 
+## Segunda confirmación (una semana antes)
+A partir del **16 de enero de 2027** la página pide reconfirmar.
+- Quien ya había contestado y vuelve a enviar su respuesta aparece en la hoja **`Reconfirmados`**
+  (incluye lo que contestó la primera vez). Si ahora no asiste, sale con **No**.
+- `Respuestas` conserva la primera respuesta.
+- Quien contesta por primera vez después del 16 queda sólo en `Respuestas`.
+- Quien no aparece en `Reconfirmados` no ha reconfirmado.
+
+La fecha está en `RECONFIRMACION_DESDE` (`Code.gs`) y `reconfirmacionDesde` (`js/config.js`).
+
 ## Liga directa por invitado (opcional)
 `https://tu-dominio.com/?codigo=AB12CD` abre el modal con el código ya escrito.
 Sirve para mandarla por WhatsApp o ponerla en un QR.

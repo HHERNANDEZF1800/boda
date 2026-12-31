@@ -62,6 +62,16 @@
   let invitado = null;
   let lastFocus = null;
 
+  /* Segunda etapa: cambia los textos para pedir la reconfirmación */
+  const desde = Date.parse(C.reconfirmacionDesde || "");
+  const reconfirmando = Date.now() >= desde;
+  if (reconfirmando) {
+    document.querySelectorAll("[data-open-rsvp]").forEach((b) => (b.textContent = "Reconfirmar asistencia"));
+    const nota = document.querySelector(".rsvp-sec .note");
+    if (nota) nota.textContent = "Falta muy poco. Si ya habías confirmado, por favor confírmanos una vez más.";
+    modal.querySelector("#modalTitle").textContent = "¿Sigues con nosotros?";
+  }
+
   if (DEMO) document.getElementById("demoBadge").hidden = false;
 
   /* ---------------- Abrir / cerrar ---------------- */
@@ -140,7 +150,11 @@
     fResp.reset();
     fResp.querySelector("[data-nombre]").textContent = inv.nombre;
     fResp.querySelector("[data-pase]").textContent = paseLabel(inv.pases);
-    fResp.querySelector("[data-prev]").hidden = !prev;
+    const aviso = fResp.querySelector("[data-prev]");
+    aviso.hidden = !prev;
+    aviso.textContent = !inv.segundaVez ? "Ya tenemos tu respuesta registrada. Puedes actualizarla aquí."
+      : inv.reconfirmado ? "Ya recibimos tu reconfirmación. Puedes actualizarla aquí."
+      : "Falta muy poco: revisa tu respuesta y envíala para reconfirmar.";
 
     // Número de acompañantes incluidos en el pase (pases - 1, máximo MAX_ACOMP)
     acompBox.innerHTML = "";
@@ -280,7 +294,7 @@
       const res = await api.submit(data);
       if (!res.ok) return err(fResp, res.error || "No se pudo guardar. Intenta de nuevo.");
       localStorage.setItem(LS_KEY, JSON.stringify({ codigo: data.codigo, asiste: si, t: Date.now() }));
-      gracias(data);
+      gracias(data, res.segundaVez);
       window.SFX && SFX.chime();
       document.dispatchEvent(new CustomEvent("rsvp:done", { detail: data }));
     } catch (e2) {
@@ -292,13 +306,13 @@
   });
 
   /* ---------------- Paso 3: gracias ---------------- */
-  function gracias(d) {
+  function gracias(d, segundaVez) {
     const t = modal.querySelector("[data-gracias-title]");
     const p = modal.querySelector("[data-gracias-text]");
     if (d.asiste) {
       const total = 1 + d.numAcompanantes;
       t.textContent = "¡Te esperamos!";
-      let txt = `Confirmamos ${total} ${total === 1 ? "lugar" : "lugares"} para ${invitado.nombre}.`;
+      let txt = `${segundaVez ? "Reconfirmamos" : "Confirmamos"} ${total} ${total === 1 ? "lugar" : "lugares"} para ${invitado.nombre}.`;
       if (d.extras.length) {
         txt += ` Recibimos tu solicitud para ${d.extras.length} ${d.extras.length === 1 ? "persona adicional" : "personas adicionales"}; te confirmaremos pronto si hay lugar.`;
       }
@@ -315,7 +329,11 @@
     lookup: api.lookup,
     open,
     close,
-    alreadyAnswered: () => !!localStorage.getItem(LS_KEY),
+    // En la segunda etapa, una respuesta anterior a ella ya no cuenta: se vuelve a preguntar
+    alreadyAnswered() {
+      const s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+      return !!s && !(reconfirmando && s.t < desde);
+    },
     // Si la URL trae ?codigo=XXXX se precarga y se busca automáticamente
     openFromUrl() {
       const code = new URLSearchParams(location.search).get("codigo");

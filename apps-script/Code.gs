@@ -6,6 +6,8 @@
  *  - Respuestas: Codigo | Nombre | Asiste | Acompañantes | Total confirmados | Extras solicitados | Mensaje | Actualizado
  *  - Extras:     Codigo | Invitado | Nombre extra | Estado | Solicitado
  *    (Estado: Pendiente / Aprobado / Rechazado — lo cambian los novios a mano)
+ *  - Reconfirmados: quienes confirmaron DOS veces (antes y durante la segunda etapa).
+ *    Se crea sola; Respuestas conserva lo que contestaron la primera vez.
  *
  * Instalación: ver LEEME.md
  */
@@ -23,7 +25,12 @@ const VENTANA_SEG = 300;
 // Tope de fotos por invitación y en total (protege tu cuota de Drive)
 const MAX_FOTOS_INV = 40;
 const MAX_FOTOS_TOTAL = 3000;
-const SH = { inv: "Invitados", resp: "Respuestas", ext: "Extras" };
+// Segunda etapa de confirmaciones: una semana antes de la boda (hora del centro de México).
+// Si cambias la fecha, cámbiala también en js/config.js → reconfirmacionDesde.
+const RECONFIRMACION_DESDE = new Date("2027-01-16T00:00:00-06:00");
+const SH = { inv: "Invitados", resp: "Respuestas", ext: "Extras", reconf: "Reconfirmados" };
+const HEAD_RECONF = ["Codigo", "Nombre", "Asiste", "Acompañantes", "Total confirmados", "Extras solicitados", "Mensaje", "Reconfirmado",
+  "1a vez: Asiste", "1a vez: Total", "1a vez: Fecha"];
 
 /* ---------- Ejecutar UNA vez desde el editor para crear las hojas ---------- */
 function setup() {
@@ -44,6 +51,7 @@ function setup() {
     [generarCodigo_(), "Juan Pérez", 2, "", ""],
   ]);
   mk(SH.resp, ["Codigo", "Nombre", "Asiste", "Acompañantes", "Total confirmados", "Extras solicitados", "Mensaje", "Actualizado"]);
+  mk(SH.reconf, HEAD_RECONF);
   const ext = mk(SH.ext, ["Codigo", "Invitado", "Nombre extra", "Estado", "Solicitado"]);
   const rule = SpreadsheetApp.newDataValidation().requireValueInList(["Pendiente", "Aprobado", "Rechazado"], true).build();
   ext.getRange("D2:D1000").setDataValidation(rule);
@@ -106,6 +114,36 @@ function buscarInvitado_(codigo) {
   return null;
 }
 
+/* ---------- Segunda etapa ---------- */
+function etapa_() { return new Date() >= RECONFIRMACION_DESDE ? 2 : 1; }
+
+// Devuelve { n: número de fila, v: valores } de un código, o null
+function buscarFila_(sh, codigo) {
+  const rows = sh.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    if (norm_(rows[i][0]) === codigo) return { n: i + 1, v: rows[i] };
+  }
+  return null;
+}
+
+// Cuenta como segunda vez sólo si la respuesta en Respuestas es anterior a la segunda etapa.
+// Quien contesta por primera vez durante la segunda etapa se queda en Respuestas.
+function esSegundaVez_(primera) {
+  return etapa_() === 2 && !!primera && !(new Date(primera.v[7]) >= RECONFIRMACION_DESDE);
+}
+
+function hojaReconf_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(SH.reconf);
+  if (!sh) sh = ss.insertSheet(SH.reconf);
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(HEAD_RECONF);
+    sh.getRange(1, 1, 1, HEAD_RECONF.length).setFontWeight("bold").setBackground("#F2C4C0");
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
 /* ---------- Límite de intentos fallidos (global, en caché) ---------- */
 const MSG_BLOQUEO = "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.";
 function fallos_() {
@@ -138,18 +176,20 @@ function lookup_(raw) {
 
   const ss = SpreadsheetApp.getActive();
   let respuesta = null;
-  const resp = ss.getSheetByName(SH.resp).getDataRange().getValues();
-  for (let i = 1; i < resp.length; i++) {
-    if (norm_(resp[i][0]) === codigo) {
-      respuesta = {
-        asiste: resp[i][2] === "Sí",
-        acompanantes: String(resp[i][3] || "").split(" | ").filter(Boolean),
-        numAcompanantes: resp[i][2] === "Sí" ? Math.max(0, (Number(resp[i][4]) || 1) - 1) : 0,
-        mensaje: String(resp[i][6] || ""),
-        extras: [],
-      };
-      break;
-    }
+  const primera = buscarFila_(ss.getSheetByName(SH.resp), codigo);
+  const segundaVez = esSegundaVez_(primera);
+  // Si ya reconfirmó, se muestra esa última respuesta
+  const segunda = segundaVez ? buscarFila_(hojaReconf_(), codigo) : null;
+  const fila = segunda || primera;
+  if (fila) {
+    const r = fila.v;
+    respuesta = {
+      asiste: r[2] === "Sí",
+      acompanantes: String(r[3] || "").split(" | ").filter(Boolean),
+      numAcompanantes: r[2] === "Sí" ? Math.max(0, (Number(r[4]) || 1) - 1) : 0,
+      mensaje: String(r[6] || ""),
+      extras: [],
+    };
   }
   if (respuesta) {
     const ext = ss.getSheetByName(SH.ext).getDataRange().getValues();
@@ -157,7 +197,7 @@ function lookup_(raw) {
       if (norm_(ext[i][0]) === codigo) respuesta.extras.push({ nombre: String(ext[i][2]), estado: String(ext[i][3] || "Pendiente") });
     }
   }
-  return { ok: true, codigo: inv.codigo, nombre: inv.nombre, pases: inv.pases, respuesta };
+  return { ok: true, codigo: inv.codigo, nombre: inv.nombre, pases: inv.pases, respuesta, segundaVez, reconfirmado: !!segunda };
 }
 
 function guardar_(b) {
@@ -181,15 +221,17 @@ function guardar_(b) {
     const now = new Date();
 
     const ss = SpreadsheetApp.getActive();
-    // Respuestas: actualizar o insertar
+    // Respuestas: actualizar o insertar. Si es la segunda confirmación, va a Reconfirmados
+    // y la fila original de Respuestas no se toca.
     const rs = ss.getSheetByName(SH.resp);
-    const rows = rs.getDataRange().getValues();
+    const primera = buscarFila_(rs, codigo);
+    const segundaVez = esSegundaVez_(primera);
     const fila = [codigo, inv.nombre, asiste ? "Sí" : "No", acomp.join(" | "), total, extras.length, mensaje, now];
-    let found = false;
-    for (let i = 1; i < rows.length; i++) {
-      if (norm_(rows[i][0]) === codigo) { rs.getRange(i + 1, 1, 1, fila.length).setValues([fila]); found = true; break; }
-    }
-    if (!found) rs.appendRow(fila);
+    if (segundaVez) fila.push(primera.v[2], primera.v[4], primera.v[7]);
+    const destino = segundaVez ? hojaReconf_() : rs;
+    const previa = segundaVez ? buscarFila_(destino, codigo) : primera;
+    if (previa) destino.getRange(previa.n, 1, 1, fila.length).setValues([fila]);
+    else destino.appendRow(fila);
 
     // Extras: conservar Aprobado/Rechazado, quitar pendientes que ya no vienen, agregar nuevos
     const es = ss.getSheetByName(SH.ext);
@@ -207,7 +249,7 @@ function guardar_(b) {
       if (!existing.has(n.toLowerCase())) es.appendRow([codigo, inv.nombre, n, "Pendiente", now]);
     });
 
-    return { ok: true };
+    return { ok: true, segundaVez };
   } finally {
     lock.releaseLock();
   }
